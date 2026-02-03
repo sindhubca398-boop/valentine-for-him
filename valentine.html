@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Only Mine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:url("hearts.jpg") center/cover no-repeat fixed;
+}
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:.6;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh)}
+  100%{transform:translateY(-10vh)}
+}
+.card{
+  background:white;
+  padding:28px;
+  border-radius:22px;
+  box-shadow:0 15px 35px rgba(0,0,0,.2);
+  max-width:430px;
+  width:90%;
+  text-align:center;
+  z-index:2;
+}
+img{
+  width:100%;
+  border-radius:18px;
+  margin-bottom:15px;
+}
+h2{color:#ff4d6d}
+p{font-size:16px}
+button{
+  padding:12px 24px;
+  margin:8px;
+  border:none;
+  border-radius:25px;
+  font-size:15px;
+  cursor:pointer;
+}
+.yes{background:#ff4d6d;color:white}
+.no{background:#ddd}
+input{
+  padding:12px;
+  width:90%;
+  border-radius:20px;
+  border:1px solid #ccc;
+  margin-top:15px;
+  text-align:center;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=Math.random()>.5?"💖":"❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},500);
+</script>
+
+<div class="card">
+
+<!-- Q1 -->
+<div id="q1">
+  <img src="couple.jpeg">
+  <h2>Hi Handsome 😘</h2>
+  <p>Ready for some questions? No escape 😏</p>
+  <button class="yes" onclick="next(2)">I’m Ready 😌</button>
+</div>
+
+<!-- Q2 -->
+<div id="q2" class="hidden">
+  <h2>Do you love me? ❤️</h2>
+  <button class="yes" onclick="next(3)">Obviously YES 🙄</button>
+  <button class="no" onclick="angry()">No 🤡</button>
+</div>
+
+<!-- Q3 -->
+<div id="q3" class="hidden">
+  <h2>Who is always right? 😌</h2>
+  <button class="yes" onclick="next(4)">You 😇</button>
+  <button class="no" onclick="angry()">Me 😎</button>
+</div>
+
+<!-- Q4 -->
+<div id="q4" class="hidden">
+  <h2>If I steal your food 🍟</h2>
+  <p>What will you do?</p>
+  <button class="yes" onclick="next(5)">Order more 😌</button>
+  <button class="no" onclick="angry()">Fight you 😤</button>
+</div>
+
+<!-- Q5 -->
+<div id="q5" class="hidden">
+  <h2>How much do you love me? 💖</h2>
+  <input id="loveText" placeholder="Type here hero 😎">
+  <br><br>
+  <button class="yes" onclick="saveLove()">Next 💌</button>
+</div>
+
+<!-- Q6 -->
+<div id="q6" class="hidden">
+  <h2>If I annoy you daily 🙈</h2>
+  <p>Will you still stay?</p>
+  <button class="yes" onclick="next(7)">Forever 🫡</button>
+  <button class="no" onclick="angry()">I need peace 😵</button>
+</div>
+
+<!-- Q7 -->
+<div id="q7" class="hidden">
+  <h2>Who will say sorry first? 😏</h2>
+  <button class="yes" onclick="next(8)">Me always 😌</button>
+  <button class="no" onclick="angry()">You should 😤</button>
+</div>
+
+<!-- Q8 -->
+<div id="q8" class="hidden">
+  <h2>If we fight 💢</h2>
+  <p>What fixes everything?</p>
+  <button class="yes" onclick="next(9)">Your hug 🤗</button>
+  <button class="no" onclick="angry()">Time 😐</button>
+</div>
+
+<!-- Q9 -->
+<div id="q9" class="hidden">
+  <h2>Will you choose me</h2>
+  <p>in every lifetime? 🫶</p>
+  <button class="yes" onclick="next(10)">Always 💖</button>
+  <button class="no" onclick="angry()">Depends 😬</button>
+</div>
+
+<!-- Q10 -->
+<div id="q10" class="hidden">
+  <h2>How interested are you 😏</h2>
+  <p>to marry me? 💍</p>
+  <button class="yes" onclick="next(11)">1000% READY 😍</button>
+  <button class="no" onclick="angry()">Still thinking 🤔</button>
+</div>
+
+<!-- Q11 -->
+<div id="q11" class="hidden">
+  <h2>After marriage 💍</h2>
+  <p>Who will handle fights?</p>
+  <button class="yes" onclick="next(12)">You 😇</button>
+  <button class="no" onclick="angry()">Let’s fight 😤</button>
+</div>
+
+<!-- Q12 -->
+<div id="q12" class="hidden">
+  <h2>Who will cook? 🍳</h2>
+  <button class="yes" onclick="next(13)">You & me together 🥰</button>
+  <button class="no" onclick="angry()">You only 😏</button>
+</div>
+
+<!-- Q13 -->
+<div id="q13" class="hidden">
+  <h2>If I snore 😴</h2>
+  <p>After marriage?</p>
+  <button class="yes" onclick="next(14)">Still hug you 💕</button>
+  <button class="no" onclick="angry()">Sleep elsewhere 😵</button>
+</div>
+
+<!-- Q14 -->
+<div id="q14" class="hidden">
+  <h2>Shopping with me 🛍️</h2>
+  <p>Will you complain?</p>
+  <button class="yes" onclick="next(15)">Never 😌</button>
+  <button class="no" onclick="angry()">My legs 😭</button>
+</div>
+
+<!-- Q15 -->
+<div id="q15" class="hidden">
+  <h2>Even when I’m difficult 😔</h2>
+  <p>You’ll still choose me?</p>
+  <button class="yes" onclick="next(16)">Always 💖</button>
+  <button class="no" onclick="angry()">Not sure 😐</button>
+  
+</div>
+
+<!-- Q16 POEM -->
+<div id="q16" class="hidden">
+    <h2>Before I ask you something important 🥺💖</h2>
+  
+    <p style="font-size:15px; line-height:1.6;">
+      I love you more than words I know,<br>
+      In ways my heart alone can show.<br>
+      You are my calm, my strength, my home,<br>
+      With you, I’m never on my own.<br><br>
+  
+      This world feels lighter when you’re near,<br>
+      My fears grow small, my path is clear.<br>
+      Without your hand, I’d feel so lost,<br>
+      You are my everything — my always, my most.<br><br>
+  
+      I don’t need perfection, I don’t need gold,<br>
+      Just you beside me, growing old.<br>
+      So hear my heart, so soft, so true…<br>
+      This life, this love — I choose you. 💖
+    </p>
+  
+    <button class="yes" onclick="next(17)">Continue 💞</button>
+  </div>
+  
+
+<!-- Q16 FINAL QUESTION -->
+<div id="q17" class="hidden">
+  <h2>Final Question 💍</h2>
+  <p>Will you stay with me till my last breath?</p>
+  <button class="yes" onclick="final()">Forever & Always 💖</button>
+</div>
+
+<!-- Angry -->
+<div id="angry" class="hidden">
+  <img src="angry.gif">
+  <h2>EXCUSE ME?? 😡</h2>
+  <p>Ethuku NO sonna? Explain me 😤</p>
+  <input id="reason">
+  <br><br>
+  <button class="yes" onclick="submitReason()">Sorry 😭</button>
+</div>
+
+<!-- Final -->
+<div id="final" class="hidden">
+  <img src="couple.jpeg">
+  <h2>You are officially mine 🎉💍</h2>
+  <p id="finalText"></p>
+  <p><strong>
+    Thank you for being my Valentine ❤️<br>
+    Love you so much, Fiancé 💖
+  </strong></p>
+</div>
+
+</div>
+
+<script>
+let memory="";
+
+function next(n){
+  document.querySelectorAll('.card > div')
+    .forEach(d=>d.classList.add('hidden'));
+  document.getElementById("q"+n)?.classList.remove('hidden');
+}
+function angry(){
+  document.querySelectorAll('.card > div')
+    .forEach(d=>d.classList.add('hidden'));
+  document.getElementById("angry").classList.remove('hidden');
+}
+function submitReason(){
+  const r=document.getElementById("reason").value.trim();
+  if(!r) return alert("Type something 😌");
+  memory+='He said NO 😤 but explained: "'+r+'"\n\n';
+  next(6);
+}
+function saveLove(){
+  const t=document.getElementById("loveText").value.trim();
+  if(!t) return alert("Romantic answer please 😏");
+  memory+='His love confession 💌: "'+t+'"\n\n';
+  next(6);
+}
+function final(){
+  document.querySelectorAll('.card > div')
+    .forEach(d=>d.classList.add('hidden'));
+  document.getElementById("final").classList.remove('hidden');
+  document.getElementById("finalText").innerText=memory;
+}
+</script>
+
+</body>
+</html>
